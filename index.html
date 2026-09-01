@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="전국 5,929곳의 공단 시설현황·평가와 가족 생활조건을 분리해 주야간보호센터 후보 3곳을 준비하는 서비스"><!-- SOFTM-national-meta: 전국 최신 시설현황 탐색 범위를 검색 설명에 반영 (2026-08-28) -->
+  <meta name="theme-color" content="#174a3a">
+  <link rel="icon" href="data:,">
+  <title>돌봄잇다 | 우리 가족 주야간보호센터 찾기</title>
+  <link rel="preconnect" href="https://oapi.map.naver.com">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#facilityList">센터 목록으로 바로가기</a>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="돌봄잇다 홈">
+      <span class="brand__mark" aria-hidden="true">잇</span>
+      <span class="brand__text">돌봄잇다</span>
+    </a>
+    <nav class="desktop-nav" aria-label="주요 메뉴">
+      <a class="is-active" href="#finder">센터찾기</a>
+      <button type="button" data-open-dialog="costDialog">2026 비용계산</button>
+      <button type="button" data-open-dialog="careFitDialog">가족 조건</button>
+    </nav>
+    <div class="header-actions">
+      <button class="text-button desktop-only" type="button" data-open-dialog="sourceDialog">데이터·선정 원칙</button>
+      <button class="partner-button" type="button" data-open-dialog="partnerDialog">센터 운영자</button>
+    </div>
+  </header>
+
+  <main id="finder">
+    <section class="finder-head" aria-labelledby="pageTitle">
+      <!-- SOFTM-good-facility 시작: 첫 화면을 좋은 기관의 근거 확인 중심으로 개편 (2026-08-28) -->
+      <div class="finder-head__copy">
+        <span class="eyebrow" id="finderEyebrow">서울특별시 전체 · 주야간보호</span>
+        <h1 id="pageTitle">오늘 전화할 센터 3곳만, 근거로 좁혀보세요</h1>
+        <p id="finderDescription">공단 공개평가, 우리 가족 생활조건, 전화·방문 확인을 섞지 않고 보여드립니다.</p>
+      </div>
+      <button class="fit-cta" type="button" data-open-dialog="careFitDialog">
+        <span class="fit-cta__icon" aria-hidden="true">✓</span>
+        <span><strong>30초 조건 설정</strong><small>전화할 질문부터 정리</small></span>
+        <span aria-hidden="true">→</span>
+      </button>
+      <!-- SOFTM-good-facility 끝: 평가·적합·방문 확인의 3단계 탐색 흐름 제시 (2026-08-28) -->
+    </section>
+
+    <section class="search-bar" aria-label="센터 검색과 필터">
+      <button class="location-button" id="regionButton" type="button" data-open-dialog="regionDialog" aria-label="지역 선택">
+        <span aria-hidden="true">⌖</span>
+        <span><small>선택 지역</small><strong id="selectedRegionLabel">서울특별시 전체</strong></span>
+        <span aria-hidden="true">⌄</span>
+      </button>
+      <label class="search-input">
+        <span aria-hidden="true">⌕</span>
+        <span class="sr-only">센터명 또는 주소 검색</span>
+            <input id="searchInput" type="search" placeholder="센터명 검색" autocomplete="off">
+      </label>
+      <button class="filter-button" id="filterButton" type="button" data-open-dialog="filterDialog">
+        <span aria-hidden="true">≡</span> 필터 <span class="filter-count" id="filterCount" hidden>0</span>
+      </button>
+      <button class="cost-button desktop-only" type="button" data-open-dialog="costDialog">월 비용 계산</button>
+    </section>
+
+    <section class="quick-filters" aria-label="빠른 필터">
+      <!-- SOFTM-official-grade: 공단 우수평가 기관을 바로 추리는 필터 추가 (2026-08-28) -->
+      <button class="quick-chip" type="button" data-filter="topRated" aria-pressed="false">공단 평가 A·B</button>
+      <!-- SOFTM-quality-area-filter 시작: 총점 밖의 안전·권리 평가영역을 바로 선택 (2026-08-28) -->
+      <button class="quick-chip" type="button" data-filter="safety85" aria-pressed="false">🛡 안전 85+</button>
+      <button class="quick-chip" type="button" data-filter="rights85" aria-pressed="false">🤝 권리 85+</button>
+      <button class="quick-chip" type="button" data-filter="evaluation2024" aria-pressed="false">2024년 이후 평가</button>
+      <!-- SOFTM-quality-area-filter 끝: 가족이 중요하게 볼 공식 평가영역 직접 필터링 (2026-08-28) -->
+      <!-- SOFTM-verified-filter: 확인일 없는 잔여석·송영·프로그램 시연값을 검색조건에서 제외 (2026-08-28) -->
+      <button class="quick-chip quick-chip--more" type="button" data-open-dialog="filterDialog">더보기 +</button>
+    </section>
+
+    <div class="mobile-view-switch" role="group" aria-label="보기 방식">
+      <button class="is-active" type="button" data-mobile-view="list">목록</button>
+      <button type="button" data-mobile-view="map">지도</button>
+    </div>
+
+    <section class="finder-layout" aria-label="센터 검색 결과">
+      <div class="list-pane" id="listPane">
+        <div class="result-toolbar">
+          <div>
+            <strong><span id="resultCount">0</span>곳</strong>
+            <button class="info-link" type="button" data-open-dialog="sourceDialog">공공데이터 기준 <span aria-hidden="true">ⓘ</span></button>
+          </div>
+          <label class="sort-select">
+            <span class="sr-only">정렬 기준</span>
+            <select id="sortSelect">
+              <!-- SOFTM-quality-sort 시작: 공식 평가와 가족 적합 정렬을 분리 (2026-08-28) -->
+              <option value="quality">공단 평가등급·총점순</option>
+              <option value="evaluationDate">최근 평가순</option>
+              <option value="distance">거리 가까운순</option>
+              <option value="name">이름순</option>
+              <!-- SOFTM-quality-sort 끝: 점수 의미를 투명하게 구분 (2026-08-28) -->
+            </select>
+          </label>
+        </div>
+
+        <!-- SOFTM-quality-data-note 시작: 공식 기본정보와 평가 연결 범위를 투명하게 표시 (2026-08-28) -->
+        <div class="data-note">
+          <span aria-hidden="true">●</span>
+          <p><strong id="dataNoteTitle">전국 공단 주야간보호 평가자료 불러오는 중</strong><br><span id="dataNoteText">기관별 평가일과 현재 운영 여부를 분리해 안내합니다.</span></p>
+        </div>
+        <!-- SOFTM-quality-data-note 끝: 평가 미공개를 낮은 품질로 오해하지 않도록 안내 (2026-08-28) -->
+
+        <!-- SOFTM-region-quality-panel 시작: 선택 지역 전체의 평가 후보 규모를 원클릭 필터로 제공 (2026-08-28) -->
+        <section class="region-quality" aria-labelledby="regionQualityTitle">
+          <div class="region-quality__head">
+            <div><span id="regionQualityTitle">이 지역 공식평가 한눈에</span><strong id="regionQualityCoverage">평가현황 집계 중</strong></div>
+            <small id="regionQualityLatest">가장 최근 평가일 확인 중</small>
+          </div>
+          <div class="region-quality__metrics">
+            <button type="button" data-filter="topRated" aria-pressed="false"><span>공단 A·B</span><strong data-region-quality-count="topRated">0</strong><small>곳</small></button>
+            <button type="button" data-filter="safety85" aria-pressed="false"><span>안전 85+</span><strong data-region-quality-count="safety85">0</strong><small>곳</small></button>
+            <button type="button" data-filter="rights85" aria-pressed="false"><span>권리 85+</span><strong data-region-quality-count="rights85">0</strong><small>곳</small></button>
+            <button type="button" data-filter="balanced80" aria-pressed="false"><span>전 영역 80+</span><strong data-region-quality-count="balanced80">0</strong><small>곳</small></button>
+            <button type="button" data-filter="evaluation2024" aria-pressed="false"><span>2024년 이후</span><strong data-region-quality-count="evaluation2024">0</strong><small>곳</small></button>
+          </div>
+          <p>숫자는 지역 전체 기준입니다. 누르면 현재 조건에 함께 적용되며, 85·80점은 공단의 별도 인증이 아닌 후보 선별 기준입니다.</p>
+        </section>
+        <!-- SOFTM-region-quality-panel 끝: 좋은 기관 후보를 광고가 아닌 공개 평가근거로 빠르게 축소 (2026-08-28) -->
+
+        <!-- SOFTM-quality-guide 시작: 좋은 기관 선택의 근거 순서를 짧게 안내 (2026-08-28) -->
+        <div class="quality-guide">
+          <strong>결정 준비 4단계</strong>
+          <ol id="qualityGuideSteps"><li><b>1</b> 공개근거 확인</li><li><b>2</b> 후보 3곳 저장</li><li><b>3</b> 현재 운영 전화 확인</li><li><b>4</b> 같은 질문으로 방문 비교</li></ol>
+        </div>
+        <!-- SOFTM-quality-guide 끝: 단일 점수 대신 단계별 판단 지원 (2026-08-28) -->
+
+        <div class="facility-list" id="facilityList" aria-live="polite"></div>
+
+        <aside class="operator-card">
+          <span class="operator-card__eyebrow">센터 운영자라면</span>
+          <h2>상담을 놓치지 않는 센터 프로필</h2>
+          <p>정보 인증, 잔여석 알림, 상담 요청 관리와 검색 성과 리포트를 한곳에서 관리하세요.</p>
+          <button type="button" data-open-dialog="partnerDialog">무료로 정보 인증하기 →</button>
+        </aside>
+
+        <footer class="list-footer">
+          <p>시설 선택 전 국민건강보험공단 정보와 센터 상담 내용을 함께 확인해 주세요.</p>
+          <button type="button" data-open-dialog="sourceDialog">출처와 서비스 원칙 보기</button>
+        </footer>
+      </div>
+
+      <div class="map-pane" id="mapPane">
+        <div id="careMap" aria-label="선택 지역 주야간보호센터 지도"></div>
+        <!-- SOFTM-national-map-state 시작: 좌표가 없는 전국 평가자료의 지도 상태 안내 (2026-08-28) -->
+        <div class="map-data-unavailable" id="mapDataUnavailable" hidden>
+          <span aria-hidden="true">◎</span><strong>전국 시설현황 목록을 먼저 보여드려요</strong><p>주소는 공단 시설현황에 연결됐고, 전화·지도는 상세 API와 주소 좌표화 후 표시됩니다.</p>
+        </div>
+        <!-- SOFTM-national-map-state 끝: 지도 부재를 오류가 아닌 데이터 범위로 설명 (2026-08-28) -->
+        <div class="map-summary" id="mapSummary">
+          <!-- SOFTM-map-evidence: 지도 추천 카드에도 공단평가와 가족핏의 근거 종류를 표시 (2026-08-28) -->
+          <div class="map-summary__score"><strong id="mapTopScore">-</strong><small id="mapTopScoreLabel">공단평가</small></div>
+          <div>
+            <span id="mapTopHeading">현재 표시 순서의 첫 후보</span>
+            <strong id="mapTopName">센터를 찾고 있어요</strong>
+            <small id="mapTopReason">조건을 선택하면 추천 이유를 알려드려요</small>
+          </div>
+          <button id="mapTopDetail" type="button">보기</button>
+        </div>
+        <div class="map-legend"><span><i class="legend-pin legend-pin--top"></i>첫 표시 후보</span><span><i class="legend-pin"></i>센터</span></div>
+        <button class="map-research" type="button" id="mapResearchButton">이 지도 영역에서 다시 찾기</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="compare-bar" id="compareBar" hidden>
+    <div class="compare-bar__items" id="compareItems"></div>
+    <p><strong id="compareCount">0</strong>/3곳 후보 저장</p>
+    <button class="compare-reset" id="compareReset" type="button">초기화</button>
+    <button class="compare-open" id="compareOpen" type="button">한눈에 비교</button>
+  </div>
+
+  <nav class="mobile-nav" aria-label="모바일 메뉴">
+    <a class="is-active" href="#finder"><span aria-hidden="true">⌖</span>센터찾기</a>
+    <button type="button" data-open-dialog="careFitDialog"><span aria-hidden="true">♡</span>가족조건</button>
+    <button type="button" data-open-dialog="costDialog"><span aria-hidden="true">₩</span>비용계산</button>
+    <button type="button" data-open-dialog="sourceDialog"><span aria-hidden="true">ⓘ</span>이용안내</button>
+  </nav>
+
+  <dialog class="sheet region-dialog" id="regionDialog" aria-labelledby="regionDialogTitle">
+    <form method="dialog" class="sheet__surface">
+      <header class="sheet__header">
+        <div>
+          <span class="sheet__eyebrow">지역 선택</span>
+          <h2 id="regionDialogTitle">어디에서 찾을까요?</h2>
+        </div>
+        <button class="icon-close" value="cancel" aria-label="닫기">×</button>
+      </header>
+      <div class="region-breadcrumb"><button type="button" id="provinceBreadcrumb">서울특별시</button><span>›</span><strong id="districtBreadcrumb">전체</strong></div>
+      <div class="region-columns">
+        <section>
+          <h3>시·도</h3>
+          <div class="region-grid" id="provinceGrid"></div>
+        </section>
+        <section>
+          <h3>시·군·구</h3>
+          <div class="region-grid region-grid--district" id="districtGrid"></div>
+        </section>
+      </div>
+      <p class="region-notice">전국 17개 시·도 5,929곳의 공단 주야간보호 시설현황과 3,944곳의 공개평가를 분리해 제공합니다. 일부 광진구 기관은 전화·지도 기본정보도 확인할 수 있습니다.</p>
+      <footer class="sheet__footer">
+        <button class="secondary-button" value="cancel">취소</button>
+        <button class="primary-button" id="applyRegion" value="default">이 지역 적용하기</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="sheet filter-dialog" id="filterDialog" aria-labelledby="filterDialogTitle">
+    <form method="dialog" class="sheet__surface">
+      <header class="sheet__header">
+        <div><span class="sheet__eyebrow">조건 선택</span><h2 id="filterDialogTitle">부모님께 필요한 조건</h2></div>
+        <button class="icon-close" value="cancel" aria-label="닫기">×</button>
+      </header>
+      <div class="filter-sections">
+        <!-- SOFTM-official-filter-only 시작: 공개 근거가 확인된 조건만 실제 검색 필터로 제공 (2026-08-28) -->
+        <fieldset>
+          <legend>공단 평가영역</legend>
+          <!-- SOFTM-grade-filter: 상세 필터에도 공단 A·B 평가 조건 추가 (2026-08-28) -->
+          <label class="check-card"><input type="checkbox" name="filters" value="topRated"><span><strong>공단평가 A·B</strong><small>주야간보호 급여종류 공식 평가</small></span></label>
+          <label class="check-card"><input type="checkbox" name="filters" value="qualityTotal85"><span><strong>평가총점 85점 이상</strong><small>공단 공개 평가총점 기준</small></span></label>
+          <label class="check-card"><input type="checkbox" name="filters" value="safety85"><span><strong>환경·안전 85점 이상</strong><small>낙상·응급·시설 안전 관련 영역</small></span></label>
+          <label class="check-card"><input type="checkbox" name="filters" value="rights85"><span><strong>권리보장 85점 이상</strong><small>존중·동의·고충처리 관련 영역</small></span></label>
+          <label class="check-card"><input type="checkbox" name="filters" value="balanced80"><span><strong>핵심영역 모두 80점 이상</strong><small>공개된 모든 평가영역 기준</small></span></label>
+        </fieldset>
+        <!-- SOFTM-official-filter-only 끝: 생활조건은 단정 필터 대신 전화·방문 질문으로 이동 (2026-08-28) -->
+        <fieldset>
+          <legend>데이터 신뢰</legend>
+          <label class="check-card"><input type="checkbox" name="filters" value="official"><span><strong>공공데이터 확인</strong><small>공식 공개자료 기준일 표시</small></span></label>
+          <label class="check-card"><input type="checkbox" name="filters" value="evaluation2024"><span><strong>2024년 이후 평가</strong><small>파일 갱신일이 아닌 기관 평가일 기준</small></span></label>
+        </fieldset>
+      </div>
+      <footer class="sheet__footer">
+        <button class="secondary-button" type="button" id="resetFilters">전체 초기화</button>
+        <button class="primary-button" id="applyFilters" value="default"><span id="filterResultPreview">13곳</span> 결과 보기</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="sheet cost-dialog" id="costDialog" aria-labelledby="costDialogTitle">
+    <form method="dialog" class="sheet__surface">
+      <header class="sheet__header">
+        <div><span class="sheet__eyebrow">2026 장기요양 수가 기준</span><h2 id="costDialogTitle">월 예상비용 계산</h2></div>
+        <button class="icon-close" value="cancel" aria-label="닫기">×</button>
+      </header>
+      <div class="calculator-layout">
+        <section class="calculator-form">
+          <div class="form-row">
+            <label>장기요양등급<select id="costGrade"><option value="1">1등급</option><option value="2">2등급</option><option value="3" selected>3등급</option><option value="4">4등급</option><option value="5">5등급</option><option value="cognitive">인지지원등급</option></select></label>
+            <label>하루 이용시간<select id="costDuration"><option value="3-6">3~6시간</option><option value="6-8">6~8시간</option><option value="8-10" selected>8~10시간</option><option value="10-13">10~13시간</option><option value="13+">13시간 초과</option></select></label>
+          </div>
+          <div class="form-row">
+            <label>월 이용일수<span class="range-value" id="costDaysValue">20일</span><input id="costDays" type="range" min="1" max="26" value="20"></label>
+            <label>본인부담률<select id="costCopay"><option value="0.15">일반 15%</option><option value="0.09">40% 감경 · 9%</option><option value="0.06">60% 감경 · 6%</option><option value="0">기초생활수급 · 0%</option></select></label>
+          </div>
+          <label>하루 식사·간식 등 비급여<input id="costMeal" type="number" min="0" step="500" value="5000" inputmode="numeric"></label>
+          <p class="form-help">식재료비 등 비급여는 감경 대상과 무관하게 전액 본인부담입니다. 센터별 실제 금액을 확인하세요.</p>
+        </section>
+        <section class="cost-result" aria-live="polite">
+          <span class="cost-result__eyebrow">한 달 예상 부담</span>
+          <strong id="costTotal">278,920원</strong>
+          <p id="costSummary">3등급 · 8~10시간 · 월 20일</p>
+          <dl>
+            <div><dt>공단 급여비용 합계</dt><dd id="costBenefit">1,192,800원</dd></div>
+            <div><dt>급여 본인부담</dt><dd id="costCopayAmount">178,920원</dd></div>
+            <div><dt>비급여 예상</dt><dd id="costNonBenefit">100,000원</dd></div>
+            <div><dt>등급별 월 한도</dt><dd id="costLimit">1,528,200원</dd></div>
+          </dl>
+          <div class="limit-meter"><span id="costLimitBar"></span></div>
+          <small id="costLimitMessage">예상 급여비용이 월 한도 안에 있어요.</small>
+          <button class="share-cost" id="shareCost" type="button">이 계산 결과 복사하기</button>
+        </section>
+      </div>
+      <div class="calculation-notice"><strong>계산 기준</strong><p>2026년 보건복지부 고시 수가를 이용한 단순 예상치입니다. 야간·공휴일 가산, 월 한도 초과, 치매전담실 등은 반영하지 않았으며 실제 청구액과 다를 수 있습니다.</p></div>
+      <footer class="sheet__footer"><button class="primary-button" value="default">확인했어요</button></footer>
+    </form>
+  </dialog>
+
+  <dialog class="sheet fit-dialog" id="careFitDialog" aria-labelledby="careFitDialogTitle">
+    <form method="dialog" class="sheet__surface">
+      <header class="sheet__header">
+        <!-- SOFTM-family-condition 시작: 검증 전 운영정보로 순위를 만들지 않고 질문 준비에 사용 (2026-08-28) -->
+        <div><span class="sheet__eyebrow">생활조건 사전 설정</span><h2 id="careFitDialogTitle">우리 가족 필수조건</h2></div>
+        <button class="icon-close" value="cancel" aria-label="닫기">×</button>
+      </header>
+      <div class="fit-intro">
+        <div class="fit-intro__graphic" aria-hidden="true"><span>가족</span><i></i><span>어르신</span><i></i><span>센터</span></div>
+        <p>조건을 저장하면 모든 후보에 <strong>같은 전화·방문 질문</strong>을 적용합니다. 의료적 적합성이나 현재 제공 여부를 앱이 단정하지 않습니다.</p>
+      </div>
+      <fieldset class="priority-grid">
+        <legend>가장 중요한 조건을 모두 골라주세요</legend>
+        <label><input type="checkbox" name="priority" value="distance" checked><span aria-hidden="true">⌖</span><strong>가까운 거리</strong><small>가족 이동 부담</small></label>
+        <label><input type="checkbox" name="priority" value="transport" checked><span aria-hidden="true">▣</span><strong>송영차량</strong><small>등·하원 지원</small></label>
+        <label><input type="checkbox" name="priority" value="dementia"><span aria-hidden="true">✦</span><strong>인지·치매</strong><small>맞춤 프로그램</small></label>
+        <label><input type="checkbox" name="priority" value="mobility"><span aria-hidden="true">↗</span><strong>이동 지원</strong><small>휠체어·보행·화장실</small></label>
+        <label><input type="checkbox" name="priority" value="saturday"><span aria-hidden="true">17</span><strong>토요일</strong><small>주말 돌봄</small></label>
+        <label><input type="checkbox" name="priority" value="dailySupport"><span aria-hidden="true">●</span><strong>생활 지원</strong><small>식사·복약지시·의사소통</small></label>
+      </fieldset>
+      <label class="fit-note">선택사항 · 질문 메모<textarea id="familyConcern" rows="3" placeholder="예: 낯선 환경 적응을 어떻게 돕는지 질문"></textarea><small>입력하지 않아도 됩니다. 이름·질환명·연락처는 적지 마세요. 이 기기에만 저장됩니다.</small></label>
+      <footer class="sheet__footer">
+        <button class="secondary-button" type="button" id="resetPriorities">기본값</button>
+        <button class="primary-button" id="applyCareFit" value="default">확인 질문에 적용</button>
+      </footer>
+      <!-- SOFTM-family-condition 끝: 가족의 필수조건과 공단평가를 별도 근거로 보존 (2026-08-28) -->
+    </form>
+  </dialog>
+
+  <dialog class="sheet detail-dialog" id="detailDialog" aria-labelledby="detailDialogTitle">
+    <div class="sheet__surface" id="detailContent"></div>
+  </dialog>
+
+  <dialog class="sheet compare-dialog" id="compareDialog" aria-labelledby="compareDialogTitle">
+    <div class="sheet__surface">
+      <header class="sheet__header">
+        <div><span class="sheet__eyebrow">최대 3곳</span><h2 id="compareDialogTitle">센터 한눈에 비교</h2></div>
+        <button class="icon-close" type="button" data-close-dialog="compareDialog" aria-label="닫기">×</button>
+      </header>
+      <div class="compare-table-wrap" id="compareTable"></div>
+      <!-- SOFTM-compare-principle: 비교표에서 단일 평가등급 과신을 방지 (2026-08-28) -->
+      <p class="comparison-disclaimer">공단 평가만으로 기관의 현재 품질을 단정할 수 없습니다. 가족 조건과 방문 확인 내용을 함께 비교하세요.</p>
+      <footer class="sheet__footer"><button class="primary-button" type="button" id="shareCompare">가족에게 비교표 공유</button></footer>
+    </div>
+  </dialog>
+
+  <dialog class="sheet partner-dialog" id="partnerDialog" aria-labelledby="partnerDialogTitle">
+    <form method="dialog" class="sheet__surface" id="partnerForm">
+      <header class="sheet__header">
+        <div><span class="sheet__eyebrow">센터용 성장 도구</span><h2 id="partnerDialogTitle">좋은 돌봄이 잘 발견되도록</h2></div>
+        <button class="icon-close" value="cancel" aria-label="닫기">×</button>
+      </header>
+      <div class="partner-hero">
+        <div><strong>7일 무료 체험</strong><h3>정보 인증부터 상담관리까지 한 번에</h3><p>광고비로 순위를 사는 대신, 최신 정보와 상담 응답 품질로 신뢰를 쌓는 운영자 도구입니다.</p></div>
+        <div class="partner-metric"><span>이번 달 예상</span><strong>+12</strong><small>가족 상담 연결</small></div>
+      </div>
+      <div class="pricing-grid">
+        <article><span>기본</span><strong>무료</strong><ul><li>공공 프로필 확인·정정</li><li>센터 직접 정보 인증</li><li>상담 연락처 연결</li></ul></article>
+        <article class="is-featured"><span>성장</span><strong>월 99,000원 <small>가격 가설</small></strong><ul><li>잔여석·운영정보 실시간 갱신</li><li>가족 상담 요청함·알림</li><li>검색·상담 전환 리포트</li></ul></article>
+        <article><span>다기관</span><strong>월 249,000원+ <small>가격 가설</small></strong><ul><li>여러 지점 운영정보 관리</li><li>담당자 권한·응답 알림</li><li>통합 전환 리포트</li></ul></article>
+      </div>
+      <div class="partner-form-grid">
+        <label>센터명<input id="partnerFacility" type="text" placeholder="공단에 등록된 센터명을 입력하세요" required></label>
+        <label>담당자 연락처<input id="partnerPhone" type="tel" placeholder="010-0000-0000" required></label>
+      </div>
+      <label class="consent-check"><input type="checkbox" id="partnerConsent" required> <span>정보 인증 안내를 위한 연락에 동의합니다. (프로토타입에서는 외부 전송 없이 이 기기에만 저장)</span></label>
+      <footer class="sheet__footer"><button class="primary-button" id="submitPartner" value="default">무료 정보 인증 신청</button></footer>
+    </form>
+  </dialog>
+
+  <dialog class="sheet source-dialog" id="sourceDialog" aria-labelledby="sourceDialogTitle">
+    <div class="sheet__surface">
+      <header class="sheet__header">
+        <div><span class="sheet__eyebrow">투명한 정보</span><h2 id="sourceDialogTitle">데이터와 추천 원칙</h2></div>
+        <button class="icon-close" type="button" data-close-dialog="sourceDialog" aria-label="닫기">×</button>
+      </header>
+      <div class="source-layout">
+        <!-- SOFTM-evaluation-source 시작: 추천에 사용하는 공단 평가 출처와 해석 원칙 공개 (2026-08-28) -->
+        <section>
+          <h3>전국 시설현황</h3>
+          <p>공단 시설별 현황(기준일 2026-06-10)에서 B03·C03 주야간보호 5,929곳의 기관명·주소·지정일을 연결했습니다. 정원 5,751곳과 인력 5,928곳은 현재 현원이나 실제 근무배치를 뜻하지 않습니다.</p>
+          <a href="https://www.data.go.kr/data/15124763/fileData.do" target="_blank" rel="noreferrer">공단 시설현황 원문 보기 →</a>
+        </section>
+        <section>
+          <h3>공단 평가결과</h3>
+          <p>전국 3,944개 기관의 가장 최근 주야간보호 공개평가 중 3,383곳을 최신 시설현황과 기관코드로 연결했습니다. 시설현황에만 있는 2,546곳은 평가가 나쁘다는 뜻이 아니라 공개평가 미확인입니다. 평가에만 남은 561곳은 유형변경·폐업 가능성을 포함해 현재 운영을 다시 확인해야 합니다.</p>
+          <a href="https://www.data.go.kr/data/15104801/fileData.do" target="_blank" rel="noreferrer">공단 평가 원문 보기 →</a>
+        </section>
+        <section>
+          <h3>광진구 지도 보강</h3>
+          <p>전화·좌표는 서울특별시 광진구 공개자료(기준일 2025-03-11)를 기관코드·기관명으로 보강했습니다. 다른 지역은 주소 좌표화 전이라 지도에 임의 위치를 만들지 않습니다.</p>
+          <a href="https://www.data.go.kr/data/15112280/fileData.do" target="_blank" rel="noreferrer">광진구 원문 보기 →</a>
+        </section>
+        <section>
+          <h3>전국 기관상세 확장</h3>
+          <p>공단 상세조회 API로 전국 전화와 추가 상세정보를 기관코드에 결합할 수 있습니다. 서비스키가 필요하고 지도 좌표는 제공되지 않아 별도 주소 정규화와 좌표 변환이 필요합니다.</p>
+          <a href="https://www.data.go.kr/data/15058856/openapi.do" target="_blank" rel="noreferrer">공단 상세조회 API 보기 →</a>
+        </section>
+        <section>
+          <h3>비용 기준</h3>
+          <p>2026년 주야간보호 수가와 재가급여 월 한도, 재가급여 본인부담률 15%·감경 기준을 반영했습니다.</p>
+          <a href="https://www.mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=379715&amp;mid=a10505000000" target="_blank" rel="noreferrer">보건복지부 안내 보기 →</a>
+        </section>
+        <section>
+          <h3>표시 순서</h3>
+          <p>기본 정렬은 공단 평가등급·총점 순이며, 안전·권리·총점 기준은 가족이 후보를 좁히는 서비스 필터이지 공단의 별도 인증이 아닙니다. 저장한 생활조건은 같은 전화·방문 질문을 만드는 데 사용하며, 유료 상품 가입 여부는 어느 순서에도 반영하지 않습니다.</p>
+        </section>
+        <!-- SOFTM-evaluation-source 끝: 공식 평가와 가족핏의 역할을 분리 설명 (2026-08-28) -->
+        <section class="source-warning">
+          <h3>현재 운영정보의 한계</h3>
+          <p>운영시간·프로그램·송영·잔여석은 전국 공개현황에 없으므로 순위나 필터에 사용하지 않습니다. 실제 제공 여부는 공단 기관찾기와 센터 전화·방문으로 확인하세요.</p>
+        </section>
+      </div>
+      <footer class="sheet__footer"><button class="primary-button" type="button" data-close-dialog="sourceDialog">확인했어요</button></footer>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- SOFTM-print-area: 화면 UI와 분리된 방문 확인표 전용 인쇄 영역 (2026-08-28) -->
+  <section class="print-area" id="printArea" aria-hidden="true"></section>
+
+  <!-- SOFTM-naver-map-scripts 시작: 구형 Maps Client ID를 ncpClientId로 전달하고 일반 JS 로딩 순서를 유지 (2026-09-01) -->
+  <script src="assets/js/naver-map-config.js" defer></script>
+  <script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpClientId=p4sjps53pa" defer></script>
+  <script src="assets/data/national-facilities.js" defer></script>
+  <script src="assets/data/national-evaluations.js" defer></script>
+  <script src="assets/data/national-details.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/domain.js" defer></script>
+  <script src="assets/js/map.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <!-- SOFTM-naver-map-scripts 끝: 네이버 지도 설정·SDK·화면 로직을 HTML과 분리 (2026-09-01) -->
+</body>
+</html>
